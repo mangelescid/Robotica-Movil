@@ -342,3 +342,37 @@ Este debe ser capaz de:
 
   - Continúe la exploración hasta que el área alcanzable esté suficientemente cubierta
 </p>
+
+**Explicación del algoritmo**
+<p>
+  En esta práctica, como he explicado anteriormente lo que tenemos que hacer es que la rumba se mueva por el almacén y este vaya creando a su vez el mapa.
+  Entonces para esto he creado una serie de pesos, el peso desconocido, libre y ocupado; los valores que he seguido son los valores de la teoría menos el desconocido el cual toma un valor de 150.
+
+  Lo primero que hago es crear el mapa, el cual lo inicializo con valor desconocido todas las casillas y luego el robot mientras que se va moviendo va soltando los distintos pesos, como semillas, aplicando el valor de libre o el valor de ocupado.
+
+  Para ello voy comprobando en un bucle todos los láseres que tienen el robot, he puesto una medida límite para que se pinte esa zona de alcance, si hay un valor, que mide algún rayo, que sea menor que el del rango estipulado, significa que hay un obstáculo, entonces por ejemplo en este caso lo que hago es que relleno todos los valores menores que la medida de espacio libre y una vez que alcanza la medida del láser, nos saldríamos de ese bucle el cual ha pintado el libre para poner la de ocupado y todo lo que hay detrás de este no se pintaría dejándolo por desconocido. Y en el caso en el que el rango del láser tenga la misma medida que el límite estipulado se llena de peso libre.
+
+</p>
+
+<img width="194" height="222" alt="Screenshot from 2026-12-02 22-29-41" src="https://github.com/user-attachments/assets/d3a4eb63-1435-4c2d-9c2a-d696dd992d2c" />
+
+*En esta imagen podemos ver que el espacio gris seria lo desconocido, lo blanco es un espacio libre y luego lo que esta de color negro seria los limites de los obstaculos, y detras de estos se mantiene gris ya que es desconocido para nosotros*
+
+<p>
+  Luego en lo que respecta a el movimiento, es un movimiento aleatorio, el cual empieza con el robot moviéndose en línea recta luego para que este no se choque con los objetos o las paredes le he puesto un límite y cuando lo alcanza este se gira a la izquierda o a la derecha, dependiendo de en que parte tiene más espacio de movimiento, y aparte de tener una velocidad de giro también lleva una velocidad de retroceso, por lo que el destino es aleatorio, luego para que no choque tampoco por la parte de atrás le he puesto otro límite, más pequeño que el anterior.
+</p>
+
+[Screencast from 2026-12-02 22-42-08.webm](https://github.com/user-attachments/assets/f687cd90-33dc-4a61-b766-63ed7e87636f)
+
+
+*Aquí podemos ver un breve ejemplo de lo que sería el movimiento*
+
+
+
+**Problemas con la practica**
+<p>
+Lo que más me ha costado de esta ha práctica ha sido poder dar con un movimiento el cual me pueda recorrer todo el mapa, si que es verdad que tarda demasiado en hacerlo y hay en algunos mapas que le cuesta mucho completarlo porque es aleatorio el movimiento
+
+Y tambien tengo problemas con la odometría, para la hora de hacer el mapa entonces hay veces como que se superponen los dibujos
+
+</p>

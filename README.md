@@ -365,14 +365,24 @@ Este debe ser capaz de:
 [Screencast from 2026-12-02 22-42-08.webm](https://github.com/user-attachments/assets/f687cd90-33dc-4a61-b766-63ed7e87636f)
 
 
+
+
+[Screencast From 2026-12-03 16-57-03.webm](https://github.com/user-attachments/assets/410c8cb2-68cf-447c-833c-fdea0a2b67f3)
+
+
+
+
 *Aquí podemos ver un breve ejemplo de lo que sería el movimiento*
 
 
 
+<img width="720" height="405" alt="Screenshot from 2026-12-03 18-20-16" src="https://github.com/user-attachments/assets/3b45dabf-beed-4d1f-bea8-deecac04a327" />
+
+
+
+*Imagen del mapeado*
+
 **Problemas con la practica**
 <p>
-Lo que más me ha costado de esta ha práctica ha sido poder dar con un movimiento el cual me pueda recorrer todo el mapa, si que es verdad que tarda demasiado en hacerlo y hay en algunos mapas que le cuesta mucho completarlo porque es aleatorio el movimiento
-
-Y tambien tengo problemas con la odometría, para la hora de hacer el mapa entonces hay veces como que se superponen los dibujos
-
+Los problemas que he tenido son la odometría y el movimiento del robot, ya que por ejemplo la odometría tiene demasiado ruido, considero que es por la capacidad de mi ordenador, ya que si lo miro en otros dispositivos funciona mejor, y luego el movimiento al ser demasiado aleatorio hace que pueda tener el robot alguna complicación para poder hacer algunos mapas en poco tiempo.
 </p>

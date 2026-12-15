@@ -386,3 +386,11 @@ Este debe ser capaz de:
 <p>
 Los problemas que he tenido son la odometría y el movimiento del robot, ya que por ejemplo la odometría tiene demasiado ruido, considero que es por la capacidad de mi ordenador, ya que si lo miro en otros dispositivos funciona mejor, y luego el movimiento al ser demasiado aleatorio hace que pueda tener el robot alguna complicación para poder hacer algunos mapas en poco tiempo.
 </p>
+
+
+## Práctica 6: LOCALIZACIÓN DE UN ROBOT USANDO EL ALGORITMO DE MONTECARLO ADAPTIVO SE CIERRA
+**Objetivo de la práctica**
+
+**Explicación del algoritmo**
+
+**Problemas que he tenido en esta practica**

@@ -390,7 +390,9 @@ Los problemas que he tenido son la odometría y el movimiento del robot, ya que 
 
 ## Práctica 6: LOCALIZACIÓN DE UN ROBOT USANDO EL ALGORITMO DE MONTECARLO ADAPTIVO SE CIERRA
 **Objetivo de la práctica**
-
+<p>
+  En esta práctica lo que tenemos que hacer es poder ubicar un robot, es decir, el robot se va a ir moviendo por lo largo del mapa, pero no tiene constancia de su posición, entonces luego tenemos una serie de particulas las cuales van analizando el terreno y aquellas particulas que tengan mayor pesos, seran las que tengan unos datos parecidos a el robot en ese momento y estos datos se van acumulando, de esta forma las particulas se iran agrupando acercandose al robot, hasta que llega un punto en el que lo rodean y en ese momento ya tenemos los datos más parecidos a la posición del robot. 
+</p>
 **Explicación del algoritmo**
 
 **Problemas que he tenido en esta practica**

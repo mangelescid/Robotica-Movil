@@ -391,8 +391,89 @@ Los problemas que he tenido son la odometría y el movimiento del robot, ya que 
 ## Práctica 6: LOCALIZACIÓN DE UN ROBOT USANDO EL ALGORITMO DE MONTECARLO ADAPTIVO SE CIERRA
 **Objetivo de la práctica**
 <p>
-  En esta práctica lo que tenemos que hacer es poder ubicar un robot, es decir, el robot se va a ir moviendo por lo largo del mapa, pero no tiene constancia de su posición, entonces luego tenemos una serie de particulas las cuales van analizando el terreno y aquellas particulas que tengan mayor pesos, seran las que tengan unos datos parecidos a el robot en ese momento y estos datos se van acumulando, de esta forma las particulas se iran agrupando acercandose al robot, hasta que llega un punto en el que lo rodean y en ese momento ya tenemos los datos más parecidos a la posición del robot. 
+ En esta practica lo que tenemos que hacer es saber en que posición se encuentra el robot, es decir, nosotros contamos con un robot rumba, el cual se va a ir moviendo a lo largo del mapa, pero este robot desconoce por completo la posición que tiene en el mapa, para saber en que posición se encuentra lo que hemos hecho ha sido crear una serie de particulas, que van a estar distribuidas a lo largo del mapa y cuentan con una serie de pesos, el valor de estos pesos van a ir variando de forma incremental, si se encuentra en zonas que no forman parte de la habitación, del espacio blanco, se reducira su peso de una forma muy brusca, mientras que las que estan en la zona blanca, su valor se ira reduciendo de una forma menos brusca, el valor de estos pesos iran variando segun los datos que detecten los laseres, los laseres del robot desde la posición de la particula, si son datos parecidos mantienen su peso, sino se reduce, y aquella particula que tenga un mayor peso sera la que tenga unos datos mas parejos a donde se encuentra el robot, hasta llegar a un punto en el que un grupo de particulas rode a este.  
 </p>
+
+
+
+<img width="1011" height="468" alt="Screenshot from 2026-12-18 10-24-04" src="https://github.com/user-attachments/assets/0c2e484d-67c1-445a-a4e4-e2ae29d6bd92" />
+
+
+*Ejemplo de como se ven las particulas dispersas por el mapa*
+
+
 **Explicación del algoritmo**
+<p>
+  Mi código se divide en una serie de funciones, en concreto en unas seis funciones sin contar el movimiento, las cuales son, es_libre(), simular_rayo(), mover_particulas(), pesar_particulas(), remuestrear(), inicializar_particulas() y luego en el loop, tengo principalmente el movimiento y la creación del mapa con las partículas, a continuación voy a explicar cada una de estas funciones para que sirve:
+
+  es_libre(x,y,mapa):
+  
+En esta función lo que hago es ver si la partícula se encuentra en un espacio libre, es decir, ver aquellas partículas que forman parte de un espacio blanco, entonces lo que hago es coger las posiciones de la partícula teniendo en cuenta la x y la y que he obtenido y las transformó con poseToMap, el ángulo en este caso no me interesa ya que yo lo que quiero es saber es dónde está la partícula en ese momento y luego analizo la posición, si los números obtenidos son negativos o incluso son mayores que las medidas del mapa, significa que están fuera de este entonces retorno false, luego en el caso en el que se encuentren en el mapa, pero no se si esta, detras de una pared o no, lo que hago es comparar el valor de la casilla, ya que según el valor que tenga es porque es de un color o de otro, con un umbral, si este número es mayor que 0.5 entonces retorna true.  
+
+  simular_rayo(p, indice_rayo, mapa):
+
+  El robot mientras se va moviendo, lo que hace es ir tomando medidas, de las distancias que tiene este con su entorno, con los 180 rayos láser que tiene, entonces con las partículas tenemos que hacer lo mismo.
+
+  Esta función lo que hace es simular esos rayos que tiene el robot pero desde las partículas, que sucede, que el robot y las partículas no tienen porque tener el mismo sentido, es más en la foto anterior se puede apreciar que hay flechas de determinadas partículas que no apuntan en la misma dirección que el robot, entonces lo que hago para tener el mismo láser del robot es sacar un ángulo con la orientación de la partícula y el láser del robot, y luego tengo un bucle el cual va incrementando una distancia en 0.1, simulando como el alcance del supuesto rayo laser, esas posiciones que voy obteniendo las voy comparando todo el rato con la función es_libre(), ya que en el caso en el que llegue a una pared, pare el while retornando la distancia a la que ha llegado, siendo la distancia que tiene esta partícula con la pared.
+
+ mover_particulas(particulas, odom_ant, odom_act):
+
+ Como he dicho antes el robot se va a ir moviendo por el mapa, entonces si el robot se mueve las partículas también se deben mover como el.
+
+ Para que las partículas realicen este movimiento calculo una variable que tiene el nombre de avance y resulta de sumar la distancia x e y, las cuales he obtenido anteriormente restando las odometrias, la antigua con la nueva del robot para saber cuánto se ha movido este después este avance me lo tengo que llevar a valores de la partícula, para ello multiplicó esta variable, según si es x e y, por el cos y el seno de la orientación de la partícula y para modificar la yaw lo que hago es aplicar dyaw, que es la diferencia de orientación de la odom_act-odom_ant. 
+ 
+Como no conozco la posición exacta de la partícula lo que hago es a su x, y, yaw le sumo ruido, añadiendo un número random, que se escoge siguiendo la campana de Gauss. 
+
+pesar_particulas(particulas, valores, mapa):
+
+En esta función lo que hago es modificar el peso de las partículas.
+
+Voy mirando las particulas que hay en el mapa, primero miro si está en zona libre, para en el caso en el que este en un espacio negro, lo que hago es bajarle bruscamente su peso, ya que estas tienen menos importancia y luego para las que estan en zonas importantes lo que hago es en un bucle ir comprobando la distancia de esta con los obstaculos de la habitación haciendo uso de la funcion de simular_laser(), para las particulas, no miro todo los laseres solo miro algunos de ellos, entonces lo que hago es comparar lo que mide el laser del robot con el de la particula, si tienen una diferencia muy grande, una diferencia mayor a 0.9, lo que hago es bajarle *0.5 su peso.
+
+remuestrear(partículas):
+
+Lo que hago en esta función, reubicar las partículas, colocándolas cerca de una partícula aleatoria, entre estas la que tiene más posibilidades de ser escogida es la que tiene un mayor peso.
+
+Entonces lo que hago es ir mirando todas las partículas, declaró una de forma random como el objetivo y luego voy comprobando las partículas sumando su peso, cuando ya el peso acumulado es mayor que ese objetivo lo que hago es subir esa partícula con un poco de ruido.
+
+inicializar_particulas(mapa, n):
+
+En esta función lo que hago es crear las 200 partículas del mapa, situándose en una posición x, y, yaw random.
+
+Una vez explicadas todas las funciones ahora explicaré el loop.
+
+En el loop lo que tenemos principalmente es el movimiento del robot, este sigue un movimiento muy básico el cual es dirigido por un match, el robot empieza moviéndose en línea recta, cuando alguno de los láseres del frente, 45-135, detecta una pared o un objeto que está a una distancia límite del robot, empieza a girar a la izquierda o a la derecha, sin velocidad lineal, y gira para un lado o para otro según el lado en el que el robot tenga más recorrido, es decir, si el robot, mide que a la derecha hay una distancia de 1.2 de la pared y en la izquierda de 2, empieza a girar para la izquierda hasta que los láseres del frente ya superen la distancia límite.
+
+Y luego actualizo todo lo que está relacionado con las partículas, su peso y hago el remuestreo. 
+</p>
+
+
+**Video del funcionamiento**
+
+
+
+
+
+
+
+[Screencast from 2026-12-18 12-06-43.webm](https://github.com/user-attachments/assets/a5aa1a00-cb6b-49a5-8845-88db11450abb)
+
+
+*En este video podemos ver mejor como se van formando grupitos y recalcula*
+
+
+
+
+
+
+[Screencast from 2026-12-18 12-14-37.webm](https://github.com/user-attachments/assets/c21f1989-5ec9-4c1d-ba84-ca46d59799df)
+
+*Y en este otro por ejemplo ya va encontrando al robot*
+
+
+
 
 **Problemas que he tenido en esta practica**
+<p>
+El principal problema que he tenido con esta práctica ha sido mi ordenador, ya que no tira demasiado, entonces el movimiento no es muy fluido y las partículas se recalculan constantemente y creo que es por esto, porque luego lo he probado en otros ordenadores y va muchisimo mas fluido y a la hora de calcular la ubicación del robot no le cuesta tanto, este creo que ha sido mi problema principal y también para calcular pesos y distancias límite, ya que como iba a tirones había muchas veces que se me quedaba pillado.
+</p>
